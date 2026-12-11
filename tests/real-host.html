@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sidebar Cascade host integration fixture</title>
+    <style>
+      body { margin: 0; font: 14px sans-serif; }
+      #fixture { width: 320px; height: 640px; overflow: auto; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <div id="fixture"></div>
+    <script>
+      window.__TAURI_INTERNALS__ = {
+        transformCallback() { return 1; },
+        unregisterCallback() {},
+        convertFileSrc: (path) => path,
+        metadata: { currentWebview: { label: "main" }, currentWindow: { label: "main" } },
+        async invoke() { return null; },
+      };
+      window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener() {} };
+    </script>
+    <script type="module" src="./real-host.tsx"></script>
+  </body>
+</html>

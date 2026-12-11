@@ -1,42 +1,51 @@
-/* Host 1.2.9: session rows contain a titled label, workspace toggles use
-   aria-expanded. No injected nodes, event handlers, or private store access. */
-[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])) {
+/* Targets the v1.2.9 ThreadItem row shape inside its workspace container.
+   The aria-label exclusion keeps workspace header controls untouched. */
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
   --cascade-step: 0;
-  border-radius: 9px;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-secondary, currentColor) 12%, transparent);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-secondary, currentColor) 14%, transparent);
   margin-block: 2px;
   opacity: 1;
   transform: translateX(0);
-  transition: opacity 160ms ease, transform 180ms cubic-bezier(.2,.7,.2,1), box-shadow 150ms ease;
+  transition:
+    opacity 180ms ease,
+    transform 180ms cubic-bezier(.2,.7,.2,1),
+    box-shadow 150ms ease;
   transition-delay: calc(var(--cascade-step) * 8ms);
 }
-[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):nth-child(2) { --cascade-step: 1; }
-[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):nth-child(3) { --cascade-step: 2; }
-[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):nth-child(4) { --cascade-step: 3; }
-[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):nth-child(5) { --cascade-step: 4; }
-[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):nth-child(n+6) { --cascade-step: 5; }
-[data-workspace-id] .group:has(> button[aria-current="page"]) {
-  box-shadow: inset 3px 0 0 var(--text-primary, currentColor), inset 0 0 0 1px color-mix(in srgb, var(--text-primary, currentColor) 35%, transparent);
+
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):nth-child(2 of .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label]))) { --cascade-step: 1; }
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):nth-child(3 of .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label]))) { --cascade-step: 2; }
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):nth-child(4 of .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label]))) { --cascade-step: 3; }
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):nth-child(5 of .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label]))) { --cascade-step: 4; }
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):nth-child(n+6 of .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label]))) { --cascade-step: 5; }
+
+[data-workspace-id] .group:has(> button[aria-current="page"]):has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
+  box-shadow:
+    inset 3px 0 0 var(--color-text-primary, currentColor),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-text-primary, currentColor) 38%, transparent);
 }
-[data-workspace-id] .group:has(> button > span[title]):has(> button:focus-visible) {
-  outline: 2px solid var(--border-focus-ring, currentColor);
+
+[data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):has(> button:focus-visible) {
+  outline: 2px solid var(--color-border-focus-ring, currentColor);
   outline-offset: 1px;
 }
-/* Close completes within the host's 300ms unmount budget. Reversing a
-   disclosure reverses these transitions from their current visual position. */
-[data-workspace-id] [aria-hidden="true"] .group:has(> button > span[title]):not(:has(> button[aria-expanded])) {
+
+[data-workspace-id] [aria-hidden="true"] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
   opacity: 0;
   transform: translateX(-6px);
   transition-delay: calc((5 - var(--cascade-step)) * 8ms);
 }
+
 @starting-style {
-  [data-workspace-id] [aria-hidden="false"] .group:has(> button > span[title]):not(:has(> button[aria-expanded])) {
+  [data-workspace-id] [aria-hidden="false"] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
     opacity: 0;
     transform: translateX(-6px);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  [data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])) {
+  [data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
     transition: none;
     transform: none;
   }
