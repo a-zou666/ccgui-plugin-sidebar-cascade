@@ -43,7 +43,7 @@ function Fixture() {
     SessionEngineFilterContext.Provider,
     { value: { hidden: [], grouped: false } },
     createElement("main", { id: "host-sidebar" },
-      createElement("h1", null, "CC GUI v1.2.9 RepoItem"),
+      createElement("h1", null, "CC GUI RepoItem"),
       createElement("p", null, "Production RepoItem and SidebarDisclosure with 120 synthetic sessions."),
       createElement("div", { "data-workspace-id": repo.id },
         createElement(RepoItem, {
@@ -86,6 +86,8 @@ window.runCascadeChecks = async () => {
   const card = getComputedStyle(sessionRows[0]);
   assert(card.borderRadius === "8px", `session card selector missed the row: radius=${card.borderRadius}`);
   assert(card.boxShadow !== "none", "session card border was not applied");
+  assert(card.transitionProperty.includes("opacity") && card.transitionProperty.includes("transform"),
+    `host utilities override row motion: ${card.transitionProperty}`);
   checks.productionRows = sessionRows.length;
   checks.cardSelector = "pass";
 

@@ -8,7 +8,7 @@ const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta
 test("declarative manifest requests no runtime capabilities", () => {
   assert.equal(manifest.tier, "declarative");
   assert.deepEqual(manifest.permissions, []);
-  assert.equal(manifest.minAppVersion, "1.2.9");
+  assert.equal(manifest.minAppVersion, "1.2.8");
 });
 
 test("styles target host session rows and preserve selection and keyboard focus", () => {

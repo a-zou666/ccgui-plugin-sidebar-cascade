@@ -1,4 +1,4 @@
-/* Targets the v1.2.9 ThreadItem row shape inside its workspace container.
+/* Targets the v1.2.8+ ThreadItem row shape inside its workspace container.
    The aria-label exclusion keeps workspace header controls untouched. */
 [data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
   --cascade-step: 0;
@@ -10,8 +10,10 @@
   transition:
     opacity 180ms ease,
     transform 180ms cubic-bezier(.2,.7,.2,1),
-    box-shadow 150ms ease;
-  transition-delay: calc(var(--cascade-step) * 8ms);
+    box-shadow 150ms ease !important;
+  /* The host places plugin CSS before utilities. v1.2.8's row utilities
+     otherwise replace opacity/transform motion with transition-colors. */
+  transition-delay: calc(var(--cascade-step) * 8ms) !important;
 }
 
 [data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])):nth-child(2 of .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label]))) { --cascade-step: 1; }
@@ -34,7 +36,7 @@
 [data-workspace-id] [aria-hidden="true"] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
   opacity: 0;
   transform: translateX(-6px);
-  transition-delay: calc((5 - var(--cascade-step)) * 8ms);
+  transition-delay: calc((5 - var(--cascade-step)) * 8ms) !important;
 }
 
 @starting-style {
@@ -46,7 +48,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-workspace-id] .group:has(> button > span[title]):not(:has(> button[aria-expanded])):not(:has(> button[aria-label])) {
-    transition: none;
-    transform: none;
+    transition: none !important;
+    transform: none !important;
   }
 }

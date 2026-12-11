@@ -7,18 +7,23 @@ import { chromium } from "playwright";
 
 const pluginRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const suppliedAppRoot = process.argv[2] ?? process.env.CCGUI_APP_ROOT;
-assert.ok(suppliedAppRoot, "pass the clean v1.2.9 checkout path as the first argument");
+assert.ok(suppliedAppRoot, "pass the clean v1.2.8 or v1.2.9 checkout path as the first argument");
 const appRoot = path.resolve(suppliedAppRoot);
-const expectedAppCommit = "75dd614fa4d1a18a39ef5939b1d5f3d2db68253d";
+const supportedAppCommits = new Map([
+  ["6a232f4cd7b4c7ab2f64bb5073217b5950711d73", "1.2.8"],
+  ["75dd614fa4d1a18a39ef5939b1d5f3d2db68253d", "1.2.9"],
+]);
+const actualAppCommit = execFileSync("git", ["-C", appRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const appVersion = supportedAppCommits.get(actualAppCommit);
+assert.ok(appVersion, "browser fixture must run against an exact supported source commit");
+const outputName = `sidebar-cascade-v${appVersion.replaceAll(".", "")}`;
 const port = Number(process.env.CCGUI_FIXTURE_PORT ?? 5173);
 const baseUrl = `http://127.0.0.1:${port}`;
-const screenshotPath = path.join(pluginRoot, "docs/sidebar-cascade-v129.png");
-const videoPath = path.join(pluginRoot, "docs/sidebar-cascade-v129.webm");
-const reportPath = path.join(pluginRoot, "test-results/sidebar-cascade-v129.json");
+const screenshotPath = path.join(pluginRoot, `docs/${outputName}.png`);
+const videoPath = path.join(pluginRoot, `docs/${outputName}.webm`);
+const reportPath = path.join(pluginRoot, `test-results/${outputName}.json`);
 
 assert.notEqual(appRoot, path.parse(appRoot).root, "app checkout path cannot be a filesystem root");
-const actualAppCommit = execFileSync("git", ["-C", appRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-assert.equal(actualAppCommit, expectedAppCommit, "browser fixture must run against the exact v1.2.9 source commit");
 
 const vite = spawn(process.execPath, [
   path.join(appRoot, "node_modules/vite/bin/vite.js"),
@@ -96,6 +101,7 @@ try {
   assert.ok(videoBytes < 10 * 1024 * 1024, `animation recording is too large: ${videoBytes} bytes`);
 
   const results = {
+    appVersion,
     appCommit: actualAppCommit,
     keyboardFocus,
     normalMotion,
