@@ -1,10 +1,11 @@
 {
   "id": "sidebar-cascade",
   "name": "侧栏层叠卡片 / Sidebar Cascade",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": "declarative",
   "description": "为工作区会话添加卡片边框、选中与焦点标记，以及轻量展开动效。 / Session cards with selection, focus and subtle disclosure motion.",
   "author": "a-zou666",
+  "repo": "a-zou666/ccgui-plugin-sidebar-cascade",
   "minAppVersion": "1.2.9",
   "screenshots": ["docs/sidebar-cascade-v129.png"],
   "permissions": []
