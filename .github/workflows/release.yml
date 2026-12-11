@@ -1,0 +1,24 @@
+name: release
+on:
+  push:
+    tags: ['[0-9]*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run validate
+      - name: Check exact tag
+        run: node -e "if(process.env.GITHUB_REF_NAME !== JSON.parse(require('fs').readFileSync('manifest.json')).version) process.exit(1)"
+      - run: sha256sum manifest.json styles.css > checksums.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            manifest.json
+            styles.css
+            checksums.txt

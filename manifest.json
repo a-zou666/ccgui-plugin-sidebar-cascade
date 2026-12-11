@@ -1,0 +1,10 @@
+{
+  "id": "sidebar-cascade",
+  "name": "侧栏层叠卡片 / Sidebar Cascade",
+  "version": "0.1.0",
+  "tier": "declarative",
+  "description": "为工作区会话添加卡片边框、选中标记和轻量逐行展开动效。 / Session cards with staggered disclosure motion.",
+  "author": "a-zou666",
+  "minAppVersion": "1.2.9",
+  "permissions": []
+}

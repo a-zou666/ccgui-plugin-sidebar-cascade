@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url)));
+const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+assert.equal(manifest.tier, 'declarative');
+assert.deepEqual(manifest.permissions, []);
+assert.match(manifest.id, /^[a-z0-9][a-z0-9-]{1,63}$/);
+assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+assert.doesNotMatch(css, /@import|url\s*\(/i);
+assert.ok(Buffer.byteLength(css) < 512 * 1024);
+console.log('Manifest and CSS validation passed');
